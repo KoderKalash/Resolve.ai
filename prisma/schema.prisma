@@ -1,0 +1,96 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  ADMIN
+  AGENT
+  CUSTOMER
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  WAITING_FOR_CUSTOMER
+  RESOLVED
+  CLOSED
+}
+
+enum TicketPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum MessageSenderType {
+  CUSTOMER
+  AGENT
+  AI
+}
+
+model User {
+  id  String @id @default(uuid())
+  name  String?
+  email String  @unique
+  password  String  @unique
+  role  UserRole  @default(Customer)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  createdTickets Ticket[]  @relation("TicketCreator")
+  assignedTickets Ticket[] @relation("TicketAssignee")
+  messages       Message[]
+}
+
+
+model Tickets {
+  id  String @id @default(uuid())
+  subject String
+  description String
+  status  TicketStatus @default(OPEN)
+  priority  TicketPriority @default(MEDIUM)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  creatorId String
+  creator   User  @relation("TicketCreator", fields: [creatorId], references: [id])
+
+  assigneeId  String?
+  assignee    User?    @relation("TicketAssignee", fields: [assigneeId], references: [id])
+
+  messages    Message[]
+
+  @@index([status])
+  @@index([priority])
+  @@index([creatorId])
+  @@index([assigneeId])
+}
+
+model Message {
+  id        String            @id @default(uuid())
+  content   String
+  senderType MessageSenderType
+
+  createdAt DateTime @default(now())
+
+  ticketId  String
+  ticket    Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  senderId  String?
+  sender    User?   @relation(fields: [senderId], references: [id])
+
+   @@index([ticketId, createdAt])
+}
