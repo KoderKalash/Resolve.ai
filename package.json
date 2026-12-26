@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "tsx watch apps/api/src/server.ts"
   },
   "repository": {
     "type": "git",
@@ -19,16 +20,21 @@
   },
   "homepage": "https://github.com/KoderKalash/Resolve.ai#readme",
   "dependencies": {
-    "@prisma/client": "^7.10.1",
+    "@prisma/adapter-pg": "^7.10.1",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
+    "@prisma/client": "^7.10.1",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
-    "prisma": "^7.10.1",
+    "@types/pg": "^8.23.1",
+    "i": "^0.3.7",
+    "npm": "^11.21.3",
+    "prisma": "^8.0.1",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2"
   }

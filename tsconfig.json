@@ -1,16 +1,17 @@
-
 {
   "compilerOptions": {
     "target": "ES2022",
     "module": "NodeNext",
-    "moduleResolution": "nodenext",
+    "moduleResolution": "NodeNext",
     "rootDir": "./",
     "outDir": "./dist",
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "sourceMap": true
   },
-  "include": ["**/*.ts", "**/*.tsx"],
+  "include": ["apps/api/src/**/*", "src/generated/**/*"],
   "exclude": ["node_modules", "dist"]
 }
